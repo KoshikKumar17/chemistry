@@ -1,0 +1,482 @@
+<!-- Made by https://koshik.pages.dev -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Library | Inorganic, Organic & Physical Chemistry Books</title>
+<meta name="description" content="A tidy shelf of chemistry textbooks: inorganic, organic, reaction mechanisms and physical chemistry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg-base: #f6f1ff;
+    --blob-1: rgba(255, 140, 190, 0.55);
+    --blob-2: rgba(140, 120, 255, 0.50);
+    --blob-3: rgba(90, 210, 230, 0.50);
+    --blob-4: rgba(255, 200, 120, 0.40);
+    --ink: #221f3a;
+    --muted: #625f82;
+    --card: rgba(255, 255, 255, 0.70);
+    --card-border: rgba(255, 255, 255, 0.95);
+    --shadow: 0 12px 34px rgba(90, 70, 170, 0.16);
+    --chip-bg: rgba(255, 255, 255, 0.65);
+    --input-bg: rgba(255, 255, 255, 0.85);
+    --btn-ink: #ffffff;
+    --title-1: #7b4dff;
+    --title-2: #e0449b;
+    --title-3: #12a8c9;
+    --focus: #7b4dff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg-base: #120f24;
+      --blob-1: rgba(214, 60, 140, 0.38);
+      --blob-2: rgba(110, 80, 235, 0.45);
+      --blob-3: rgba(20, 160, 190, 0.34);
+      --blob-4: rgba(230, 150, 60, 0.20);
+      --ink: #f3f0fc;
+      --muted: #b0acd0;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.40);
+      --chip-bg: rgba(255, 255, 255, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.09);
+      --title-1: #b9a3ff;
+      --title-2: #ff8cc6;
+      --title-3: #6fe0f5;
+      --focus: #b9a3ff;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(60vmax 50vmax at 8% 6%, var(--blob-1), transparent 60%),
+      radial-gradient(55vmax 50vmax at 95% 12%, var(--blob-2), transparent 60%),
+      radial-gradient(60vmax 55vmax at 85% 95%, var(--blob-3), transparent 60%),
+      radial-gradient(45vmax 40vmax at 5% 90%, var(--blob-4), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 60px 20px 40px; flex: 1; }
+
+  /* ---------- Header ---------- */
+  header { text-align: center; margin-bottom: 36px; }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.4rem, 8vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    background: linear-gradient(100deg, var(--title-1), var(--title-2) 45%, var(--title-3) 80%, var(--title-1));
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer 9s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+  header p { margin: 0 auto; max-width: 34em; color: var(--muted); font-size: 1.1rem; line-height: 1.55; }
+
+  /* ---------- Controls ---------- */
+  .search {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto 18px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--ink);
+    font-size: 1rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .search::placeholder { color: var(--muted); }
+  .search:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .chips {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: 8px;
+    margin-bottom: 40px;
+    padding: 4px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; white-space: nowrap; }
+  @media (max-width: 480px) {
+    .chips { gap: 6px; }
+    .chips .chip { padding: 8px 12px; font-size: 0.85rem; }
+  }
+  .chip {
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--chip-bg);
+    color: var(--ink);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover { border-color: var(--focus); }
+  .chip[aria-pressed="true"] {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, #7b4dff, #e0449b);
+  }
+  .chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* ---------- Sections ---------- */
+  .section { margin-bottom: 44px; }
+  .section-head { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .section-head h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; }
+  .section-head .count { color: var(--muted); font-size: 0.95rem; }
+  .section-head .rule {
+    flex: 1; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--c1), var(--c2), transparent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    padding-top: 26px;
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+  }
+
+  .subject {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    width: fit-content;
+  }
+  .title {
+    margin: -6px 0 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  .note {
+    margin: -4px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    border: 1px dashed var(--card-border);
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .meta .size-value { color: var(--ink); font-weight: 700; min-height: 1.2em; }
+
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    color: var(--btn-ink);
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22); filter: saturate(1.15); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .status { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    position: relative;
+    text-align: center;
+    padding: 23px 20px 10px;
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font-size: 1rem;
+  }
+  footer::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, #ff8a5c, #e0449b, #8f5bff, #3d7bff, #13b9a6);
+  }
+  .foot-brand {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(100deg, var(--title-1), var(--title-2) 50%, var(--title-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .foot-tag { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+  .foot-links a {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid grey;
+    background: var(--chip-bg);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .foot-links a:hover { border-color: var(--focus); text-decoration: none; }
+  .foot-made { margin: 0 0 8px; font-size: 1.05rem; }
+  .foot-copy { margin: 0; color: var(--muted); font-size: 0.82rem; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 { animation: none; }
+    .btn, .chip { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" id="top">
+    <header>
+      <h1>Chem Library</h1>
+      <p>Inorganic, organic and physical chemistry: the standard textbooks on one shelf.</p>
+    </header>
+
+    <input class="search" id="search" type="search" placeholder="Search by title or author" aria-label="Search books">
+    <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+
+    <main>
+      <div id="sections"></div>
+      <p class="status" id="status" hidden></p>
+    </main>
+  </div>
+
+  <footer>
+    <p class="foot-brand">Chem Library</p>
+    <p class="foot-tag">Inorganic, organic and physical chemistry books in one place. These books are already available on Internet, they are just put here again. </p>
+    <p></p>
+    <b>Made by <a href="https://koshik.pages.dev" style="color: magenta">Koshik</a></b>
+    <p></p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#top">Back to top</a>
+    </nav>
+  </footer>
+
+<script>
+const CATEGORIES = [
+  { id: "inorganic", name: "Inorganic", num: 26, sym: "Fe", c1: "#ff8a5c", c2: "#e0449b" },
+  { id: "organic",   name: "Organic",   num: 6,  sym: "C",  c1: "#8f5bff", c2: "#3d7bff" },
+  { id: "physical",  name: "Physical",  num: 1,  sym: "H",  c1: "#f0a62b", c2: "#e8505b" }
+];
+
+const BASE = "https://github.com/KoshikKumar17/chemistry/releases/download/0.0.1/";
+
+const BOOKS = [
+  // Inorganic Chemistry
+  { cat: "inorganic", title: "Inorganic Chemistry - Huheey", url: BASE + "Inorganic.Chemistry.-.Huheey.pdf", size: "15.7 MB", note: "Full Inorganic Chemistry" },
+  { cat: "inorganic", title: "Inorganic Chemistry - J.D. Lee", url: BASE + "Inorganic.Chemistry.-.JD.Lee.pdf", size: "34.1 MB", note: "Full Inorganic Chemistry" },
+  { cat: "inorganic", title: "Inorganic Chemistry - Shriver, Atkins", url: BASE + "Inorganic.Chemistry.-.Shiver.Atkins.pdf", size: "31.1 MB", note: "Full Inorganic Chemistry" },
+
+  // Organic Chemistry
+  { cat: "organic", title: "Organic Chemistry - Arun Bahl, B.S. Bahl", url: BASE + "Organic.Chemistry.-.Arun.Bahl.BS.Bahl.pdf", size: "28.2 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry Vol. 1 - I.L. Finar", url: BASE + "Organic.Chemistry.-.IL.Finar.Vol.1.pdf", size: "33.7 MB", note: "The Fundamental Principles of Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry Vol. 2 - I.L. Finar", url: BASE + "Organic.Chemistry.-.IL.Finar.Vol.2.pdf", size: "23.5 MB", note: "Stereochemistry and Chemistry of Natural Products" },
+  { cat: "organic", title: "Organic Chemistry - Clayden", url: BASE + "Organic.Chemistry.-.Jonathan.Clayden.pdf", size: "12.3 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry - Morrison, Boyd", url: BASE + "Organic.Chemistry.-.Morrison.Boyd.pdf", size: "26.7 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry - Paula Bruice", url: BASE + "Organic.Chemistry.-.Paula.Bruice.pdf", size: "27.8 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry - Solomon, Fryhle", url: BASE + "Organic.Chemistry.-.Solomon.Fryhle.pdf", size: "21.4 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Spectroscopy - PS Kalsi", url: BASE + "Organic.Spectroscopy.-.PS.Kalsi.pdf", size: "21.4 MB", note: "Full Organic Spectroscopy" },
+
+  // Organic Reaction Mechanism
+  { cat: "organic", title: "Organic Reaction Mechanism - Peter Sykes", url: BASE + "Organic.Reaction.Mechanism.-.Peter.Sykes.pdf", size: "6.32 MB", note: "Full Organic Reaction Mechanisms" },
+
+  // Physical Chemistry
+  { cat: "physical", title: "Physical Chemistry - Atkins, Paula", url: BASE + "Physical.Chemistry.-.Atkins.Paula.pdf", size: "13.3 MB", note: "Full Physical Chemistry" },
+  { cat: "physical", title: "Physical Chemistry - Puri Sharma Pathania", url: BASE + "Physical.Chemistry.-.Puri.Sharma.Pathania.pdf", size: "27.3 MB", note: "Full Physical Chemistry" },
+  { cat: "physical", title: "Physical Chemistry Vol. 1 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.1.-.KL.Kapoor.pdf", size: "8 MB", note: "States of Matter and Ions in Solution" },
+  { cat: "physical", title: "Physical Chemistry Vol. 2 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.2.-.KL.Kapoor.pdf", size: "13.9 MB", note: "Thermodynamics and Chemical Equilibrium" },
+  { cat: "physical", title: "Physical Chemistry Vol. 3 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.3.-.KL.Kapoor.pdf", size: "10.8 MB", note: "Application of Thermodynamics" },
+  { cat: "physical", title: "Physical Chemistry Vol. 4 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.4.-.KL.Kapoor.pdf", size: "13.2 MB", note: "Quantum Chemistry and Molecular Spectroscopy" },
+  { cat: "physical", title: "Physical Chemistry Vol. 5 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.5.-.KL.Kapoor.pdf", size: "8.74 MB", note: "Dynamics of Chemical Reactions, Statistical Thermodynamics and Macromolecules" }
+];
+
+const sectionsEl = document.getElementById("sections");
+const statusEl = document.getElementById("status");
+const search = document.getElementById("search");
+const chipsEl = document.getElementById("chips");
+
+let activeCat = "all";
+
+function splitTitle(t) {
+  const i = t.indexOf(" - ");
+  return i === -1 ? { subject: "", name: t } : { subject: t.slice(0, i), name: t.slice(i + 3) };
+}
+
+function buildChips() {
+  const items = [{ id: "all", name: "All" }, ...CATEGORIES];
+  items.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = c.name;
+    b.dataset.id = c.id;
+    b.setAttribute("aria-pressed", String(c.id === activeCat));
+    b.addEventListener("click", () => {
+      activeCat = c.id;
+      chipsEl.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.id === activeCat)));
+      update();
+    });
+    chipsEl.appendChild(b);
+  });
+}
+
+function makeCard(b, cat) {
+  const { subject, name } = splitTitle(b.title);
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const sub = document.createElement("p");
+  sub.className = "subject";
+  sub.textContent = subject || cat.name;
+
+  const title = document.createElement("h3");
+  title.className = "title";
+  title.textContent = name;
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.href = b.url;
+  link.textContent = "Download PDF";
+  link.setAttribute("download", "");
+  link.setAttribute("aria-label", "Download " + b.title);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const label = document.createElement("span");
+  label.textContent = "File size";
+  const value = document.createElement("span");
+  value.className = "size-value";
+  value.textContent = b.size || "\u2014";
+  meta.append(label, value);
+
+  card.append(sub, title);
+  if (b.note) {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = b.note;
+    card.append(note);
+  }
+  card.append(meta, link);
+  return card;
+}
+
+function render(list) {
+  sectionsEl.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const items = list.filter(b => b.cat === cat.id);
+    if (!items.length) return;
+
+    const sec = document.createElement("section");
+    sec.className = "section";
+    sec.style.setProperty("--c1", cat.c1);
+    sec.style.setProperty("--c2", cat.c2);
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+    const h2 = document.createElement("h2");
+    h2.textContent = cat.name;
+    const count = document.createElement("span");
+    count.className = "count";
+    count.textContent = items.length + (items.length === 1 ? " book" : " books");
+    const rule = document.createElement("span");
+    rule.className = "rule";
+    head.append(h2, count, rule);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    items.forEach(b => grid.appendChild(makeCard(b, cat)));
+
+    sec.append(head, grid);
+    sectionsEl.appendChild(sec);
+  });
+
+  statusEl.hidden = list.length > 0;
+  if (!list.length) statusEl.textContent = "No books match your search. Try a different title or author.";
+}
+
+function update() {
+  const q = search.value.trim().toLowerCase();
+  render(BOOKS.filter(b =>
+    (activeCat === "all" || b.cat === activeCat) &&
+    b.title.toLowerCase().includes(q)
+  ));
+}
+
+buildChips();
+search.addEventListener("input", update);
+update();
+</script>
+</body>
+</html>
