@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chem Library | Inorganic, Organic & Physical Chemistry Books</title>
 <meta name="description" content="A tidy shelf of chemistry textbooks: inorganic, organic, reaction mechanisms and physical chemistry.">
+<link rel="icon" type="image/png" href="https://i.ibb.co/XrG3BtbR/open-book.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -77,7 +78,7 @@
   h1 {
     margin: 0 0 12px;
     font-size: clamp(2.4rem, 8vw, 4.4rem);
-    line-height: 1.05;
+    line-height: 1.2;
     letter-spacing: -0.035em;
     font-weight: 800;
     background: linear-gradient(100deg, var(--title-1), var(--title-2) 45%, var(--title-3) 80%, var(--title-1));
@@ -86,7 +87,7 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation: shimmer 9s ease-in-out infinite alternate;
+    animation: shimmer 5s ease-in-out infinite alternate;
   }
   @keyframes shimmer { from { background-position: 0% 0; } to { background-position: 100% 0; } }
   header p { margin: 0 auto; max-width: 34em; color: var(--muted); font-size: 1.1rem; line-height: 1.55; }
@@ -333,32 +334,33 @@ const CATEGORIES = [
 const BASE = "https://github.com/KoshikKumar17/chemistry/releases/download/0.0.1/";
 
 const BOOKS = [
+const BOOKS = [
   // Inorganic Chemistry
-  { cat: "inorganic", title: "Inorganic Chemistry - Huheey", url: BASE + "Inorganic.Chemistry.-.Huheey.pdf", size: "15.7 MB", note: "Full Inorganic Chemistry" },
-  { cat: "inorganic", title: "Inorganic Chemistry - J.D. Lee", url: BASE + "Inorganic.Chemistry.-.JD.Lee.pdf", size: "34.1 MB", note: "Full Inorganic Chemistry" },
-  { cat: "inorganic", title: "Inorganic Chemistry - Shriver, Atkins", url: BASE + "Inorganic.Chemistry.-.Shiver.Atkins.pdf", size: "31.1 MB", note: "Full Inorganic Chemistry" },
+  { cat: "inorganic", title: "Inorganic Chemistry (4th Edition) - Huheey", url: BASE + "Inorganic.Chemistry.-.Huheey.pdf", size: "16.43 MB", note: "Full Inorganic Chemistry" },
+  { cat: "inorganic", title: "Inorganic Chemistry (5th Edition) - J.D. Lee", url: BASE + "Inorganic.Chemistry.-.JD.Lee.pdf", size: "35.71 MB", note: "Full Inorganic Chemistry" },
+  { cat: "inorganic", title: "Inorganic Chemistry (5th Edition) - Shriver, Atkins", url: BASE + "Inorganic.Chemistry.-.Shiver.Atkins.pdf", size: "32.57 MB", note: "Full Inorganic Chemistry" },
 
   // Organic Chemistry
-  { cat: "organic", title: "Organic Chemistry - Arun Bahl, B.S. Bahl", url: BASE + "Organic.Chemistry.-.Arun.Bahl.BS.Bahl.pdf", size: "28.2 MB", note: "Full Organic Chemistry" },
-  { cat: "organic", title: "Organic Chemistry Vol. 1 - I.L. Finar", url: BASE + "Organic.Chemistry.-.IL.Finar.Vol.1.pdf", size: "33.7 MB", note: "The Fundamental Principles of Organic Chemistry" },
-  { cat: "organic", title: "Organic Chemistry Vol. 2 - I.L. Finar", url: BASE + "Organic.Chemistry.-.IL.Finar.Vol.2.pdf", size: "23.5 MB", note: "Stereochemistry and Chemistry of Natural Products" },
-  { cat: "organic", title: "Organic Chemistry - Clayden", url: BASE + "Organic.Chemistry.-.Jonathan.Clayden.pdf", size: "12.3 MB", note: "Full Organic Chemistry" },
-  { cat: "organic", title: "Organic Chemistry - Morrison, Boyd", url: BASE + "Organic.Chemistry.-.Morrison.Boyd.pdf", size: "26.7 MB", note: "Full Organic Chemistry" },
-  { cat: "organic", title: "Organic Chemistry - Paula Bruice", url: BASE + "Organic.Chemistry.-.Paula.Bruice.pdf", size: "27.8 MB", note: "Full Organic Chemistry" },
-  { cat: "organic", title: "Organic Chemistry - Solomon, Fryhle", url: BASE + "Organic.Chemistry.-.Solomon.Fryhle.pdf", size: "21.4 MB", note: "Full Organic Chemistry" },
-  { cat: "organic", title: "Organic Spectroscopy - PS Kalsi", url: BASE + "Organic.Spectroscopy.-.PS.Kalsi.pdf", size: "21.4 MB", note: "Full Organic Spectroscopy" },
+  { cat: "organic", title: "Organic Chemistry (11th Edition) - Arun Bahl, B.S. Bahl", url: BASE + "Organic.Chemistry.-.Arun.Bahl.BS.Bahl.pdf", size: "29.56 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry Vol. 1 (4th Edition) - I.L. Finar", url: BASE + "Organic.Chemistry.-.IL.Finar.Vol.1.pdf", size: "35.37 MB", note: "The Fundamental Principles of Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry Vol. 2 (3rd Edition) - I.L. Finar", url: BASE + "Organic.Chemistry.-.IL.Finar.Vol.2.pdf", size: "24.59 MB", note: "Stereochemistry and Chemistry of Natural Products" },
+  { cat: "organic", title: "Organic Chemistry (2nd Edition) - Clayden", url: BASE + "Organic.Chemistry.-.Jonathan.Clayden.pdf", size: "12.85 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry (7th Edition) - Morrison, Boyd", url: BASE + "Organic.Chemistry.-.Morrison.Boyd.pdf", size: "27.98 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry - Paula Bruice", url: BASE + "Organic.Chemistry.-.Paula.Bruice.pdf", size: "29.14 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Chemistry (12th Edition) - Solomon, Fryhle", url: BASE + "Organic.Chemistry.-.Solomon.Fryhle.pdf", size: "22.43 MB", note: "Full Organic Chemistry" },
+  { cat: "organic", title: "Organic Spectroscopy (6th Edition) - PS Kalsi", url: BASE + "Organic.Spectroscopy.-.PS.Kalsi.pdf", size: "22.4 MB", note: "Full Organic Spectroscopy" },
 
   // Organic Reaction Mechanism
-  { cat: "organic", title: "Organic Reaction Mechanism - Peter Sykes", url: BASE + "Organic.Reaction.Mechanism.-.Peter.Sykes.pdf", size: "6.32 MB", note: "Full Organic Reaction Mechanisms" },
+  { cat: "organic", title: "Organic Reaction Mechanism (6th Edition) - Peter Sykes", url: BASE + "Organic.Reaction.Mechanism.-.Peter.Sykes.pdf", size: "6.62 MB", note: "Full Organic Reaction Mechanisms" },
 
   // Physical Chemistry
-  { cat: "physical", title: "Physical Chemistry - Atkins, Paula", url: BASE + "Physical.Chemistry.-.Atkins.Paula.pdf", size: "13.3 MB", note: "Full Physical Chemistry" },
-  { cat: "physical", title: "Physical Chemistry - Puri Sharma Pathania", url: BASE + "Physical.Chemistry.-.Puri.Sharma.Pathania.pdf", size: "27.3 MB", note: "Full Physical Chemistry" },
-  { cat: "physical", title: "Physical Chemistry Vol. 1 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.1.-.KL.Kapoor.pdf", size: "8 MB", note: "States of Matter and Ions in Solution" },
-  { cat: "physical", title: "Physical Chemistry Vol. 2 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.2.-.KL.Kapoor.pdf", size: "13.9 MB", note: "Thermodynamics and Chemical Equilibrium" },
-  { cat: "physical", title: "Physical Chemistry Vol. 3 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.3.-.KL.Kapoor.pdf", size: "10.8 MB", note: "Application of Thermodynamics" },
-  { cat: "physical", title: "Physical Chemistry Vol. 4 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.4.-.KL.Kapoor.pdf", size: "13.2 MB", note: "Quantum Chemistry and Molecular Spectroscopy" },
-  { cat: "physical", title: "Physical Chemistry Vol. 5 - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.5.-.KL.Kapoor.pdf", size: "8.74 MB", note: "Dynamics of Chemical Reactions, Statistical Thermodynamics and Macromolecules" }
+  { cat: "physical", title: "Physical Chemistry (8th Edition) - Atkins, Paula", url: BASE + "Physical.Chemistry.-.Atkins.Paula.pdf", size: "13.97 MB", note: "Full Physical Chemistry" },
+  { cat: "physical", title: "Physical Chemistry (46th Edition) - Puri Sharma Pathania", url: BASE + "Physical.Chemistry.-.Puri.Sharma.Pathania.pdf", size: "28.66 MB", note: "Full Physical Chemistry" },
+  { cat: "physical", title: "Physical Chemistry Vol. 1 (4th Edition) - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.1.-.KL.Kapoor.pdf", size: "8.39 MB", note: "States of Matter and Ions in Solution" },
+  { cat: "physical", title: "Physical Chemistry Vol. 2 (5th Edition) - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.2.-.KL.Kapoor.pdf", size: "14.58 MB", note: "Thermodynamics and Chemical Equilibrium" },
+  { cat: "physical", title: "Physical Chemistry Vol. 3 (3rd Edition)  - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.3.-.KL.Kapoor.pdf", size: "11.28 MB", note: "Application of Thermodynamics" },
+  { cat: "physical", title: "Physical Chemistry Vol. 4 (4th Edition) - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.4.-.KL.Kapoor.pdf", size: "13.89 MB", note: "Quantum Chemistry and Molecular Spectroscopy" },
+  { cat: "physical", title: "Physical Chemistry Vol. 5 (3rd Edition) - K.L. Kapoor", url: BASE + "Physical.Chemistry.Vol.5.-.KL.Kapoor.pdf", size: "9.16 MB", note: "Dynamics of Chemical Reactions, Statistical Thermodynamics and Macromolecules" }
 ];
 
 const sectionsEl = document.getElementById("sections");
